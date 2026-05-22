@@ -61,7 +61,8 @@
     "unsavedChangesDescription": "Tienes cambios no guardados que se perderán si sales de este formulario.",
     "includesTaxTooltip": "Los precios en esta columna incluyen impuestos.",
     "excludesTaxTooltip": "Los precios en esta columna no incluyen impuestos.",
-    "noMoreData": "No hay más datos"
+    "noMoreData": "No hay más datos",
+    "noRecordsMessageFiltered": "No hay registros que coincidan con los filtros"
   },
   "shippingOptionTypes": {
     "domain": "Tipos de Opciones de Envío",
@@ -167,7 +168,9 @@
     "logout": "Cerrar sesión",
     "hide": "Ocultar",
     "export": "Exportar",
-    "import": "Importar"
+    "import": "Importar",
+    "editVariantImages": "Editar imágenes de la variante",
+    "editImages": "Editar imágenes"
   },
   "operators": {
     "in": "En"
@@ -555,7 +558,14 @@
         "description": "Agrega medios al producto para mostrarlo en tu tienda.",
         "action": "Agregar medios"
       },
-      "successToast": "Medios actualizados correctamente."
+      "successToast": "Medios actualizados correctamente.",
+      "manageImageVariants": "Gestionar variantes asociadas",
+      "fileTooLarge": "Uno o más archivos exceden el tamaño máximo de {{size}}: {{name}}",
+      "variantImages": "Imágenes de la variante",
+      "showAvailableImages": "Mostrar imágenes disponibles",
+      "availableImages": "Seleccionar imágenes",
+      "selectToAdd": "Agrega imágenes del producto a la variante. Para agregar imágenes nuevas, primero agrégalas al producto.",
+      "removeSelected": "Eliminar seleccionadas"
     },
     "discountableHint": "Si no está marcado, no se aplicarán descuentos a este producto.",
     "noSalesChannels": "No disponible en ningún canal de venta",
@@ -747,6 +757,30 @@
           "header": "No se pudo eliminar el producto"
         }
       }
+    },
+    "variantMedia": {
+      "label": "Medios de la variante",
+      "manageVariants": "Gestionar variantes",
+      "addToMultipleVariants": "Agregar a varias variantes",
+      "manageVariantsDescription": "Gestiona las variantes asociadas a la imagen",
+      "successToast": "Variantes de la imagen actualizadas correctamente.",
+      "emptyState": {
+        "header": "Aún no hay medios",
+        "description": "Agrega medios a la variante para mostrarla en tu tienda.",
+        "action": "Agregar medios"
+      }
+    },
+    "columns": {
+      "product_display": "Producto",
+      "variants_count": "Variantes",
+      "sales_channels_display": "Canales de venta",
+      "collection": "Colección",
+      "status": "Estado",
+      "thumbnail": "Miniatura",
+      "title": "Título",
+      "handle": "Manejador",
+      "created_at": "Creado",
+      "updated_at": "Actualizado"
     }
   },
   "collections": {
@@ -903,7 +937,8 @@
       "updateLocations": "Ubicaciones actualizadas correctamente.",
       "updateLevel": "Nivel de inventario actualizado correctamente.",
       "updateItem": "Ítem de inventario actualizado correctamente."
-    }
+    },
+    "levelDeleted": "Nivel de inventario eliminado correctamente."
   },
   "giftCards": {
     "domain": "Tarjetas de Regalo",
@@ -1294,7 +1329,10 @@
       "panel": {
         "title": "Reclamación iniciada",
         "description": "Hay una solicitud de reclamación pendiente de completar"
-      }
+      },
+      "carryOverPromotion": "Trasladar promociones",
+      "carryOverPromotionHint": "Aplica las promociones del pedido a los artículos de la reclamación",
+      "carryOverPromotionTooltip": "Solo pueden trasladarse a los artículos salientes de la reclamación las promociones de tipo fijo con asignación EACH y las promociones de tipo porcentaje con asignación EACH o ACROSS."
     },
     "exchanges": {
       "create": "Crear Intercambio",
@@ -1327,7 +1365,10 @@
       "panel": {
         "title": "Intercambio iniciado",
         "description": "Hay una solicitud de intercambio pendiente de completar"
-      }
+      },
+      "carryOverPromotion": "Trasladar promociones",
+      "carryOverPromotionHint": "Aplica las promociones del pedido a los artículos del cambio",
+      "carryOverPromotionTooltip": "Solo pueden trasladarse a los artículos salientes del cambio las promociones de tipo fijo con asignación EACH y las promociones de tipo porcentaje con asignación EACH o ACROSS."
     },
     "reservations": {
       "allocatedLabel": "Asignado",
@@ -1356,7 +1397,9 @@
       "addTracking": "Agregar número de seguimiento",
       "sendNotification": "Enviar notificación",
       "sendNotificationHint": "Notificar al cliente sobre este envío.",
-      "toastCreated": "Envío creado correctamente."
+      "toastCreated": "Envío creado correctamente.",
+      "trackingUrl": "URL de seguimiento",
+      "labelUrl": "URL de la etiqueta"
     },
     "fulfillment": {
       "cancelWarning": "Estás a punto de cancelar un cumplimiento. Esta acción no puede deshacerse.",
@@ -1399,7 +1442,10 @@
         "partiallyReturned": "Parcialmente devuelto",
         "returned": "Devuelto",
         "canceled": "Cancelado",
-        "requiresAction": "Requiere acción"
+        "requiresAction": "Requiere acción",
+        "awaitingPickup": "Esperando recogida",
+        "awaitingShipping": "Esperando envío",
+        "awaitingDelivery": "Esperando entrega"
       },
       "toast": {
         "created": "Cumplimiento creado correctamente",
@@ -1506,6 +1552,18 @@
           "email": "Correo electrónico actualizado"
         }
       }
+    },
+    "export": {
+      "header": "Exportar lista de pedidos",
+      "description": "Exporta la lista de pedidos a un archivo CSV.",
+      "success": {
+        "title": "Exportación iniciada",
+        "description": "Te notificaremos cuando la exportación esté lista."
+      },
+      "filters": {
+        "title": "Filtros",
+        "description": "Los siguientes filtros se aplicarán a la exportación."
+      }
     }
   },
   "draftOrders": {
@@ -1562,7 +1620,10 @@
   "stockLocations": {
     "domain": "Ubicaciones & Envío",
     "list": {
-      "description": "Gestiona las ubicaciones de inventario de tu tienda y las opciones de envío."
+      "description": "Gestiona las ubicaciones de inventario de tu tienda y las opciones de envío.",
+      "noRecordsMessage": "No hay registros",
+      "noRecordsMessageEmpty": "No se encontraron ubicaciones",
+      "noRecordsMessageFiltered": "No se encontraron ubicaciones que coincidan con los filtros"
     },
     "create": {
       "header": "Crear Ubicación de Inventario",
@@ -1575,7 +1636,8 @@
       "successToast": "Ubicación {{name}} actualizada correctamente."
     },
     "delete": {
-      "confirmation": "Estás a punto de eliminar la ubicación de inventario {{name}}. Esta acción no puede deshacerse."
+      "confirmation": "Estás a punto de eliminar la ubicación de inventario {{name}}. Esta acción no puede deshacerse.",
+      "successToast": "La ubicación \"{{name}}\" fue eliminada correctamente."
     },
     "fulfillmentProviders": {
       "header": "Proveedores de Cumplimiento",
@@ -2072,7 +2134,10 @@
           "title": "¿Qué debe haber en el carrito para desbloquear la promoción?",
           "description": "Si estas condiciones coinciden, habilitaremos la promoción en los artículos objetivo."
         }
-      }
+      },
+      "allocationTooltip": "Cada uno aplica el límite de cantidad por artículo, mientras que Una vez aplica el límite de cantidad a todo el carrito",
+      "usageLimit": "Límite de uso",
+      "usage": "Uso"
     },
     "tooltips": {
       "campaignType": "El código de moneda debe ser seleccionado en la promoción para establecer un presupuesto de gasto."
@@ -2180,6 +2245,10 @@
         "across": {
           "title": "A través de",
           "description": "Aplica el valor a través de los artículos"
+        },
+        "once": {
+          "title": "Una vez",
+          "description": "Aplica el valor a un número limitado de artículos"
         }
       },
       "code": {
@@ -2203,6 +2272,10 @@
           "title": "Valor de la promoción",
           "description": "El porcentaje a descontar. Ej. 8%"
         }
+      },
+      "limit": {
+        "title": "Límite de uso",
+        "description": "Número máximo de veces que esta promoción puede usarse en todos los pedidos. Déjalo vacío para uso ilimitado."
       }
     },
     "templates": {
@@ -2284,7 +2357,8 @@
       "budget_limit": "Límite de presupuesto",
       "campaign_id": {
         "hint": "Solo se muestran las campañas con el mismo código de moneda que la promoción."
-      }
+      },
+      "totalUsedByAttribute": "Total usado"
     },
     "budget": {
       "create": {
@@ -2296,7 +2370,12 @@
         "type": "Tipo",
         "currency": "Moneda",
         "limit": "Límite",
-        "used": "Utilizado"
+        "used": "Utilizado",
+        "budgetAttribute": "Limitar uso por",
+        "budgetAttributeTooltip": "Define cuántas veces puede usarse la promoción por cada cliente o correo electrónico.",
+        "totalUsedByAttribute": "Límite de presupuesto por: {{attribute}}",
+        "totalUsedByAttributeCustomerId": "Límite de presupuesto por cliente",
+        "totalUsedByAttributeEmail": "Límite de presupuesto por correo electrónico"
       },
       "type": {
         "spend": {
@@ -2306,10 +2385,20 @@
         "usage": {
           "title": "Uso",
           "description": "Establece un límite en cuántas veces puede ser usada la promoción."
+        },
+        "useByAttribute": {
+          "title": "Uso por atributo (id de cliente, correo electrónico, etc.)",
+          "titleCustomerId": "Uso por cliente",
+          "titleEmail": "Uso por correo electrónico",
+          "description": "Establece un límite sobre cuántas veces puede usarse la promoción para un valor de atributo específico."
         }
       },
       "edit": {
         "header": "Editar Presupuesto de la Campaña"
+      },
+      "attribute": {
+        "customer_id": "cliente",
+        "customer_email": "correo electrónico"
       }
     },
     "promotions": {
@@ -2505,7 +2594,8 @@
     "subtitle": "Gestiona las traducciones de tus datos en Medusa",
     "bulk": {
       "header": "Editor de Traducciones en Masa",
-      "locale": "Idioma"
+      "locale": "Idioma",
+      "mainColumn": "Idioma"
     },
     "edit": {
       "successToast": "Traducciones actualizadas exitosamente",
@@ -3172,7 +3262,8 @@
     "startDate": "Fecha de inicio",
     "endDate": "Fecha de finalización",
     "draft": "Borrador",
-    "values": "Valores"
+    "values": "Valores",
+    "promotionCode": "Código de promoción"
   },
   "dateTime": {
     "years_one": "Año",
@@ -3189,5 +3280,66 @@
     "minutes_other": "Minutos",
     "seconds_one": "Segundo",
     "seconds_other": "Segundos"
+  },
+  "auth": {
+    "login": {
+      "authenticationFailed": "Error de autenticación",
+      "cloud": "Iniciar sesión con Medusa Cloud"
+    }
+  },
+  "refundReasons": {
+    "domain": "Motivos de reembolso",
+    "subtitle": "Gestiona los motivos para emitir reembolsos.",
+    "calloutHint": "Gestiona los motivos para categorizar reembolsos.",
+    "editReason": "Editar motivo de reembolso",
+    "create": {
+      "header": "Agregar motivo de reembolso",
+      "subtitle": "Especifica los motivos más comunes para los reembolsos.",
+      "hint": "Crea un nuevo motivo de reembolso para categorizar reembolsos.",
+      "successToast": "El motivo de reembolso {{label}} fue creado correctamente."
+    },
+    "edit": {
+      "header": "Editar motivo de reembolso",
+      "subtitle": "Edita el valor del motivo de reembolso.",
+      "successToast": "El motivo de reembolso {{label}} fue actualizado correctamente."
+    },
+    "delete": {
+      "confirmation": "Estás a punto de eliminar el motivo de reembolso \"{{label}}\". Esta acción no puede deshacerse.",
+      "successToast": "El motivo de reembolso fue eliminado correctamente."
+    },
+    "fields": {
+      "label": {
+        "label": "Etiqueta",
+        "placeholder": "Gesto de buena voluntad"
+      },
+      "code": {
+        "label": "Código",
+        "placeholder": "gesto_de_buena_voluntad"
+      },
+      "description": {
+        "label": "Descripción",
+        "placeholder": "El cliente tuvo una mala experiencia de compra"
+      }
+    }
+  },
+  "views": {
+    "save": "Guardar",
+    "saveAsNew": "Guardar como nueva vista",
+    "updateDefaultForEveryone": "Actualizar valor predeterminado para todos",
+    "updateViewName": "Actualizar vista",
+    "prompts": {
+      "updateDefault": {
+        "title": "Actualizar vista predeterminada",
+        "description": "Esto actualizará la vista predeterminada para todos los usuarios. ¿Estás seguro?",
+        "confirmText": "Actualizar para todos",
+        "cancelText": "Cancelar"
+      },
+      "updateView": {
+        "title": "Actualizar vista",
+        "description": "¿Estás seguro de que deseas actualizar \"{{name}}\"?",
+        "confirmText": "Actualizar",
+        "cancelText": "Cancelar"
+      }
+    }
   }
 }
